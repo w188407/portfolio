@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Wilad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      margin: 0;
+      background: #f3f6fb;
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 50px 20px 44px;
+      text-align: center;
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    header .eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-family: 'Sora', sans-serif;
+      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 440px;
+      font-size: 14.5px;
+      font-weight: 400;
+      color: #dbeafe;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 18px 28px;
+    }
+
+    section {
+      margin-top: 22px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin: 0 0 14px;
+      position: relative;
+      padding-bottom: 8px;
+      color: #0f172a;
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 42px;
+      height: 4px;
+      border-radius: 4px;
+      background: #2563eb;
+    }
+
+    /* Estilo de letra limpo e bem espaçado igual ao texto descritivo da página da Micra's */
+    .sobre-texto {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.75;
+      letter-spacing: 0.1px;
+      color: #334155;
+      margin: 0;
+    }
+
+    .grade {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .quadro {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #eff6ff, #ffffff);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quadro:active {
+      transform: scale(0.98);
+      border-color: #2563eb;
+    }
+
+    .quadro .fundo-limpo {
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 12px 44px;
+      text-align: center;
+      color: #1e3a8a;
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quadro .fundo-limpo span {
+      margin-top: 4px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: #64748b;
+    }
+
+    .quadro iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      width: 400%;
+      height: 400%;
+      border: 0;
+      background: transparent;
+      transform: scale(0.25);
+      transform-origin: 0 0;
+      pointer-events: none;
+    }
+
+    .quadro .sobre {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    .quadro .nome {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 10px 8px;
+      background: #0f172a;
+      color: #ffffff;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .vazio {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 13px;
+      border-style: dashed;
+      border-color: #cbd5e1;
+      box-shadow: none;
+      background: #f8fafc;
+    }
+
+    .lista-botoes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* Os 3 botões de contacto com a mesma cor e acabamento */
+    .botao {
+      display: block;
+      padding: 15px 18px;
+      border-radius: 14px;
+      text-align: center;
+      text-decoration: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 15.5px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .botao:active {
+      transform: scale(0.98);
+      background: #1d4ed8;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 28px 18px;
+      margin-top: 32px;
+      font-size: 13px;
+      border-radius: 28px 28px 0 0;
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Maputo • Web Design</div>
+    <h1>Portfolio Wilad</h1>
+    <p>Criação de sites e landing pages modernos para o seu negócio.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Sobre esta página</h2>
+      <p class="sobre-texto">Aqui mostro os projetos que já criei. Toca num quadrado para abrir o projeto. Se gostares do meu trabalho, fala comigo no fim da página.</p>
+    </section>
+
+    <section>
+      <h2>Meus projetos</h2>
+      <div class="grade" id="grade"></div>
+    </section>
+
+    <section>
+      <h2>Fala comigo</h2>
+      <div class="lista-botoes">
+        <a class="botao" id="bZap" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="botao" id="bMail" href="#">Email</a>
+        <a class="botao" id="bTel" href="#">Ligar</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Wilad António Cherene</p>
+    <p>Moçambique</p>
+  </footer>
+
+  <script>
+    var meuEmail = "wilaryecacicaci@gmail.com";
+    var meuNumero = "258842557495";
+
+    var projetos = [
+      { nome: "Micas", link: "https://w188407.github.io/micras-beauty-salon" },
+      { nome: "Escola_Digital", link: "https://escoladigital-demo.42web.io/escola_digital/" },
+      { nome: "Wilad António", link: "https://lojamoz-macossa.fwh.is/?i=1" },
+      { nome: "", link: "" },
+      { nome: "", link: "" },
+      { nome: "", link: "" },
+      { nome: "", link: "" },
+      { nome: "", link: "" },
+      { nome: "", link: "" },
+      { nome: "", link: "" }
+    ];
+
+    var grade = document.getElementById("grade");
+
+    projetos.forEach(function (p, i) {
+      if (!p.link) {
+        grade.innerHTML +=
+          '<div class="quadro vazio">Projeto ' + (i + 1) + "<br>(em breve)</div>";
+      } else {
+        grade.innerHTML +=
+          '<div class="quadro">' +
+            '<div class="fundo-limpo">Ver projeto<span>Toque para abrir</span></div>' +
+            '<iframe src="' + p.link + '" loading="lazy" tabindex="-1"></iframe>' +
+            '<a class="sobre" href="' + p.link + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir ' + p.nome + '"></a>' +
+            '<div class="nome">' + p.nome + "</div>" +
+          "</div>";
+      }
+    });
+
+    document.getElementById("bZap").href = "https://wa.me/" + meuNumero;
+    document.getElementById("bMail").href = "mailto:" + meuEmail;
+    document.getElementById("bTel").href = "tel:+" + meuNumero;
+  </script>
+</body>
+  </html>
 
