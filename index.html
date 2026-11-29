@@ -319,6 +319,26 @@
     document.getElementById("bMail").href = "mailto:" + meuEmail;
     document.getElementById("bTel").href = "tel:+" + meuNumero;
   </script>
+  <script>
+var imagens = [
+  { parte: "escoladigital-demo", img: "escolal.png" },
+  { parte: "lojamoz-macossa", img: "loja.png" }
+];
+document.querySelectorAll(".quadro").forEach(function (q) {
+  var a = q.querySelector(".sobre");
+  var f = q.querySelector("iframe");
+  if (!a || !f) return;
+  imagens.forEach(function (m) {
+    if (a.href.indexOf(m.parte) !== -1) {
+      var img = document.createElement("img");
+      img.src = m.img;
+      img.alt = "";
+      img.style.cssText = "position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:1";
+      f.replaceWith(img);
+    }
+  });
+});
+    </script>
 </body>
   </html>
 
